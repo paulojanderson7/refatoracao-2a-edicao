@@ -3,7 +3,7 @@ function playFor(aPerformance) {
 }
 
 
-function amountFor (aPerformance, play) {
+function amountFor (aPerformance) {
   let result = 0;
 
   switch (playFor(aPerformance).type) {
@@ -39,7 +39,7 @@ function statement (invoice, plays) {
   }).format;
 
   for (let perf of invoice.performances) {
-    let thisAmount = amountFor(perf, playFor(perf));
+    let thisAmount = amountFor(perf);
 
     // soma creditos por volume
     volumeCredits += Math.max(perf.audience - 30, 0);
