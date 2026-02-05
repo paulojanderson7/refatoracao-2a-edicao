@@ -1,4 +1,4 @@
-const statement = require('./statement');
+import statement from './statement.js';
 
 test('deve gerar o relatório corretamente para a BigCo', () => {
     const plays = {
