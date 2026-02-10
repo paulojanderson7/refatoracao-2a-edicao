@@ -7,8 +7,9 @@ export default function createStatementData(invoice, plays) {
   return result;
   
   function enrichPerformance(aPerformance) {
+    const calculator = new PerformanceCalculator(aPerformance, playFor(aPerformance));
     const result = Object.assign({}, aPerformance);
-    result.play = playFor(result);
+    result.play = calculator.play;
     result.amount = amountFor(result);
     result.volumeCredits = volumeCreditsFor(result);
     return result;
@@ -16,7 +17,7 @@ export default function createStatementData(invoice, plays) {
   
   function playFor(aPerformance) {
     return plays[aPerformance.playID];
-  }
+  }''
   
   function amountFor (aPerformance) {
     let result = 0;
@@ -55,5 +56,12 @@ export default function createStatementData(invoice, plays) {
   
   function totalVolumeCredits(data) {
     return data.performances.reduce((total, p) => total + p.volumeCredits, 0);
+  }
+}
+
+class PerformanceCalculator {
+  constructor(aPerformance, aPlay) {
+    this.aPerformance = aPerformance;
+    this.play = aPlay;
   }
 }
